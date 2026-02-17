@@ -1,0 +1,106 @@
+What is API?
+
+API (Application Programming Interface) is a way for two applications to communicate with each other.
+
+In web development:
+
+Frontend sends a request
+
+Backend API receives it
+
+Backend sends a response
+
+Example:
+
+GET /users
+POST /login
+
+API works using HTTP methods like:
+
+GET
+
+POST
+
+PUT
+
+DELETE
+
+2. What is Route Handling?
+Route handling means:
+
+Defining what should happen when a user hits a specific URL.
+
+Example in Express:
+
+app.get("/home", (req, res) => {
+  res.send("Welcome Home");
+});
+
+
+Here:
+
+/home is route
+
+Function is route handler
+
+3. What is Route Mounting?
+
+Route mounting means:
+
+ Separating routes into different files and connecting (mounting) them in main server file.
+
+Instead of writing all routes in server.js, we create:
+
+routes/
+   userRoutes.js
+
+
+Then connect it in server:
+
+app.use("/api/users", userRoutes);
+
+
+This keeps project clean and scalable.
+
+4. What is CORS?
+
+CORS = Cross-Origin Resource Sharing
+
+It allows frontend (like React running on port 5173) to access backend (port 5000).
+
+Without CORS:
+ Browser blocks request
+
+With CORS:
+ Request allowed
+
+Install:
+
+npm install cors
+
+
+Use:
+
+const cors = require("cors");
+app.use(cors());
+
+5. What is JSON Parse?
+
+JSON parse converts JSON data into JavaScript object.
+
+In Express:
+
+app.use(express.json());
+
+
+This middleware:
+
+Reads incoming JSON request body
+
+Converts into JS object
+
+Stores in req.body
+
+Example:
+
+console.log(req.body);
